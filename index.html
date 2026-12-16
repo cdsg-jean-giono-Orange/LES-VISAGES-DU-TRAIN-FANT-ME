@@ -1,1 +1,139 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Visages du Train fantôme</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #f4f0e7;
+    color: #292b27;
+}
+nav {
+    background: #202722;
+    padding: 22px;
+    text-align: center;
+}
+nav a {
+    color: #f4f0e7;
+    margin: 12px;
+    text-decoration: none;
+    display: inline-block;
+}
+header {
+    background: linear-gradient(135deg, #202722, #41483d);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    margin: 25px 0;
+}
+.subtitle {
+    color: #d6c5a1;
+    letter-spacing: 4px;
+}
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 25px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #d6c5a1;
+    border-radius: 6px;
+}
+.card a {
+    color: #625338;
+}
+footer {
+    background: #202722;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#histoire">Histoire</a>
+    <a href="#biographies">Biographies</a>
+    <a href="#archives">Archives</a>
+    <a href="#chronologie">Chronologie</a>
+</nav>
+
+<header id="accueil">
+    <p class="subtitle">1944 — HISTOIRE ET MÉMOIRE</p>
+    <h1>Les Visages du Train fantôme</h1>
+    <p>Retrouver les noms, retracer les parcours, transmettre la mémoire.</p>
+</header>
+
+<section id="histoire">
+    <h2>Un devoir de mémoire</h2>
+    <p>
+        Les Visages du Train fantôme est un projet historique
+        et mémoriel consacré aux personnes liées au convoi
+        de déportation de 1944.
+    </p>
+    <p>
+        À travers des archives, des photographies,
+        des biographies et des témoignages, ce projet
+        vise à préserver leur mémoire et à transmettre
+        leur histoire aux générations futures.
+    </p>
+</section>
+
+<section>
+    <h2>Explorer le projet</h2>
+
+    <div class="cards">
+
+        <article class="card" id="biographies">
+            <h2>Biographies</h2>
+            <p>Découvrez les personnes et leurs parcours individuels.</p>
+            <small>Dossiers en cours d'intégration.</small>
+        </article>
+
+        <article class="card" id="archives">
+            <h2>Archives historiques</h2>
+            <p>Photographies, correspondances et documents historiques.</p>
+            <small>Archives en cours d'intégration.</small>
+        </article>
+
+        <article class="card" id="chronologie">
+            <h2>Chronologie</h2>
+            <p>Retracez les événements liés au Train fantôme.</p>
+            <small>Chronologie en préparation.</small>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    <p>Les Visages du Train fantôme</p>
+    <p>Projet historique et mémoriel</p>
+    <p>CDSG — Jean Giono, Orange</p>
+</footer>
+
+</body>
+</html>
