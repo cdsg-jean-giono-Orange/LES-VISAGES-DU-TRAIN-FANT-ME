@@ -4,70 +4,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Les Visages du Train fantôme</title>
 
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
 <style>
+:root {
+    --vert: #20352c;
+    --or: #c5aa78;
+    --papier: #f5f2e9;
+    --texte: #282d28;
+}
+
 * {
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
+
 body {
     margin: 0;
-    font-family: Georgia, serif;
-    background: #f4f0e7;
-    color: #292b27;
+    background: var(--papier);
+    color: var(--texte);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
+
 nav {
-    background: #202722;
-    padding: 22px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--vert);
+    padding: 18px;
     text-align: center;
 }
+
 nav a {
-    color: #f4f0e7;
-    margin: 12px;
-    text-decoration: none;
     display: inline-block;
-}
-header {
-    background: linear-gradient(135deg, #202722, #41483d);
     color: white;
-    padding: 100px 20px;
+    margin: 5px 12px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--or);
+}
+
+header {
+    background: linear-gradient(135deg, #16271f, #40594a);
+    color: white;
+    padding: 100px 25px;
     text-align: center;
 }
+
 header h1 {
-    font-size: clamp(32px, 6vw, 58px);
-    margin: 25px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 7vw, 75px);
+    margin: 15px 0;
 }
+
 .subtitle {
-    color: #d6c5a1;
-    letter-spacing: 4px;
+    color: var(--or);
+    letter-spacing: 3px;
 }
+
 section {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: auto;
-    padding: 50px 25px;
+    padding: 55px 25px;
 }
-.cards {
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--vert);
+}
+
+h3 {
+    font-family: Georgia, serif;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    padding: 30px;
+    background: #e8e3d8;
+    text-align: center;
+}
+
+.stats strong {
+    display: block;
+    font-size: 38px;
+    color: var(--vert);
+}
+
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(
+        auto-fit, minmax(260px, 1fr)
+    );
+    gap: 22px;
 }
+
 .card {
     background: white;
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid #d5cebf;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #00000012;
+}
+
+.card h3 {
+    font-size: 25px;
+    color: var(--vert);
+}
+
+button, .button {
+    display: inline-block;
+    background: var(--vert);
+    color: white;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 5px 3px;
+    font-size: 14px;
+}
+
+button:hover, .button:hover {
+    background: #496552;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc6b8;
+    border-radius: 5px;
+    background: white;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.filtres {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+.initiales {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e8e3d8;
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.archive img {
+    width: 100%;
+    height: 290px;
+    object-fit: contain;
+    background: #e8e3d8;
+    cursor: pointer;
+}
+
+.note {
+    background: #ece7da;
+    padding: 15px;
+    border-left: 4px solid var(--or);
+}
+
+.timeline {
+    border-left: 3px solid var(--vert);
+    padding-left: 25px;
+}
+
+.event {
+    padding: 15px 0 25px;
+}
+
+.event strong {
+    color: #895449;
+    font-size: 25px;
+}
+
+dialog {
+    width: min(850px, 94vw);
+    max-height: 90vh;
+    overflow: auto;
+    border: none;
+    border-radius: 10px;
     padding: 30px;
-    border: 1px solid #d6c5a1;
+}
+
+dialog::backdrop {
+    background: #000a;
+}
+
+dialog img {
+    max-width: 100%;
+}
+
+.fermer {
+    float: right;
+}
+
+iframe {
+    width: 100%;
+    height: 450px;
+    border: 1px solid #ccc6b8;
     border-radius: 6px;
 }
-.card a {
-    color: #625338;
-}
+
 footer {
-    background: #202722;
+    background: var(--vert);
     color: white;
+    padding: 35px;
     text-align: center;
-    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    .filtres {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 60px 20px;
+    }
+
+    nav a {
+        font-size: 12px;
+        margin: 5px;
+    }
+
+    section {
+        padding: 35px 18px;
+    }
 }
 </style>
 </head>
@@ -77,63 +264,845 @@ footer {
 <nav>
     <a href="#accueil">Accueil</a>
     <a href="#histoire">Histoire</a>
-    <a href="#biographies">Biographies</a>
+    <a href="#personnes">Biographies</a>
     <a href="#archives">Archives</a>
     <a href="#chronologie">Chronologie</a>
+    <a href="#carte">Carte interactive</a>
+    <a href="#sources">Sources</a>
 </nav>
 
 <header id="accueil">
     <p class="subtitle">1944 — HISTOIRE ET MÉMOIRE</p>
+
     <h1>Les Visages du Train fantôme</h1>
-    <p>Retrouver les noms, retracer les parcours, transmettre la mémoire.</p>
+
+    <p>
+        Retrouver les noms, retracer les parcours,
+        transmettre la mémoire.
+    </p>
+
+    <a class="button" href="#personnes">
+        Découvrir les personnes
+    </a>
+
+    <a class="button" href="#archives">
+        Consulter les archives
+    </a>
 </header>
 
+<div class="stats">
+    <div>
+        <strong id="totalPersonnes">0</strong>
+        Personnes répertoriées
+    </div>
+
+    <div>
+        <strong id="totalArchives">0</strong>
+        Pages d'archives distinctes
+    </div>
+
+    <div>
+        <strong id="totalPhotos">0</strong>
+        Fiches mentionnant des photographies
+    </div>
+</div>
+
 <section id="histoire">
+
     <h2>Un devoir de mémoire</h2>
+
     <p>
-        Les Visages du Train fantôme est un projet historique
-        et mémoriel consacré aux personnes liées au convoi
-        de déportation de 1944.
+        Les Visages du Train fantôme est un projet
+        historique et mémoriel consacré aux personnes
+        liées au convoi de déportation de 1944.
     </p>
+
     <p>
-        À travers des archives, des photographies,
-        des biographies et des témoignages, ce projet
-        vise à préserver leur mémoire et à transmettre
-        leur histoire aux générations futures.
+        Ce projet rassemble les parcours des déportés,
+        des résistants, des personnes ayant porté secours,
+        des témoins et des acteurs du travail de mémoire.
     </p>
+
 </section>
 
-<section>
-    <h2>Explorer le projet</h2>
+<section id="personnes">
 
-    <div class="cards">
+    <h2>Répertoire des personnes</h2>
 
-        <article class="card" id="biographies">
-            <h2>Biographies</h2>
-            <p>Découvrez les personnes et leurs parcours individuels.</p>
-            <small>Dossiers en cours d'intégration.</small>
-        </article>
+    <p id="statut">Chargement des dossiers...</p>
 
-        <article class="card" id="archives">
-            <h2>Archives historiques</h2>
-            <p>Photographies, correspondances et documents historiques.</p>
-            <small>Archives en cours d'intégration.</small>
-        </article>
+    <details>
+        <summary>Importer manuellement un ZIP</summary>
+        <input type="file" id="importZIP" accept=".zip">
+    </details>
 
-        <article class="card" id="chronologie">
-            <h2>Chronologie</h2>
-            <p>Retracez les événements liés au Train fantôme.</p>
-            <small>Chronologie en préparation.</small>
-        </article>
+    <div class="filtres">
+
+        <input
+            id="recherche"
+            type="search"
+            placeholder="Rechercher un nom, un lieu, un mot-clé..."
+        >
+
+        <select id="filtre">
+            <option value="tous">Toutes les personnes</option>
+            <option value="photos">Mentions photographiques</option>
+            <option value="archives">Pages sources disponibles</option>
+        </select>
 
     </div>
+
+    <p id="resultats"></p>
+
+    <div class="grid" id="listePersonnes"></div>
+
+</section>
+
+<section id="archives">
+
+    <h2>Galerie des archives</h2>
+
+    <div class="grid" id="listeArchives"></div>
+
+    <p class="note">
+        Une page source ne constitue pas nécessairement
+        un portrait de la personne concernée.
+        Les photographies collectives non légendées
+        ne sont pas attribuées arbitrairement.
+    </p>
+
+</section>
+
+<section id="chronologie">
+
+    <h2>Chronologie historique</h2>
+
+    <div class="timeline" id="listeChronologie"></div>
+
+    <p class="note">
+        Cette chronologie présente les repères identifiés
+        dans les fiches du dossier et reste non exhaustive.
+    </p>
+
+</section>
+
+<section id="carte">
+
+    <h2>Carte interactive des lieux de mémoire</h2>
+
+    <select id="selectionLieu">
+        <option value="44.0092,4.8733">Sorgues</option>
+        <option value="47.3167,5.0167">Dijon</option>
+        <option value="44.8259,-0.5567">Bordeaux Saint-Jean</option>
+        <option value="43.8653,1.2761">Dieupentale</option>
+        <option value="48.2682,11.4688">Dachau</option>
+        <option value="53.1897,13.1644">Ravensbrück</option>
+    </select>
+
+    <iframe id="map" title="Carte des lieux de mémoire"></iframe>
+
+    <p>
+        La carte représente les lieux cités dans les dossiers,
+        et non le trajet intégral du convoi.
+    </p>
+
+</section>
+
+<section id="sources">
+
+    <h2>Sources documentaires</h2>
+
+    <div id="indexOriginal"></div>
+
+    <h3>Sources complémentaires</h3>
+
+    <ul>
+        <li>
+            <a href="https://www.lesdeportesdutrainfantome.org/"
+               target="_blank" rel="noopener">
+                Les Déportés du Train fantôme
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.lesdeportesdutrainfantome.org/ville_sorgues.htm"
+               target="_blank" rel="noopener">
+                Les témoignages de Sorgues
+            </a>
+        </li>
+
+        <li>
+            <a href="https://lesdeportesdutrainfantome.org/galerie_photos_amicale.htm"
+               target="_blank" rel="noopener">
+                Galerie photographique de l'Amicale
+            </a>
+        </li>
+    </ul>
+
+    <p class="note">
+        Les informations sont issues des documents fournis.
+        Les droits de reproduction et de diffusion des
+        archives doivent être vérifiés.
+    </p>
+
 </section>
 
 <footer>
-    <p>Les Visages du Train fantôme</p>
+    <h3>Les Visages du Train fantôme</h3>
     <p>Projet historique et mémoriel</p>
-    <p>CDSG — Jean Giono, Orange</p>
+    <p>Retrouver les noms, transmettre la mémoire.</p>
 </footer>
+
+<dialog id="modal">
+
+    <button class="fermer" id="fermerModal">
+        Fermer ×
+    </button>
+
+    <div id="contenuModal"></div>
+
+</dialog>
+
+<script>
+
+const NOM_ZIP = "Dossiers_Train_fantome_Word(1).zip";
+
+let personnes = [];
+let archives = [];
+let urls = [];
+
+const $ = id => document.getElementById(id);
+
+function creer(tag, texte = "", classe = "") {
+
+    const e = document.createElement(tag);
+
+    e.textContent = texte;
+
+    if (classe) e.className = classe;
+
+    return e;
+}
+
+function normaliser(texte) {
+
+    return texte
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+function urlFichier(blob) {
+
+    const url = URL.createObjectURL(blob);
+
+    urls.push(url);
+
+    return url;
+}
+
+function telecharger(url, nom, titre) {
+
+    const a = creer("a", titre, "button");
+
+    a.href = url;
+
+    a.download = nom;
+
+    return a;
+}
+
+function ouvrirModal() {
+
+    if (!$("modal").open) {
+
+        $("modal").showModal();
+
+    }
+
+    $("modal").scrollTop = 0;
+}
+
+async function lireDOCX(fichier) {
+
+    const word = await JSZip.loadAsync(
+        await fichier.async("uint8array")
+    );
+
+    const xmlFichier = word.file("word/document.xml");
+
+    if (!xmlFichier) {
+
+        throw new Error("Document Word non reconnu");
+
+    }
+
+    const xml = await xmlFichier.async("string");
+
+    const doc = new DOMParser()
+        .parseFromString(xml, "text/xml");
+
+    return Array.from(
+        doc.getElementsByTagNameNS("*", "p")
+    ).map(p => {
+
+        return Array.from(
+            p.getElementsByTagNameNS("*", "t")
+        ).map(t => t.textContent).join("");
+
+    }).filter(Boolean);
+}
+
+function valeurRubrique(paragraphes, rubrique) {
+
+    const i = paragraphes.indexOf(rubrique);
+
+    return i === -1
+        ? ""
+        : paragraphes[i + 1] || "";
+}
+
+async function chargerDonnees(donnees) {
+
+    $("statut").textContent = "Analyse des archives...";
+
+    const zip = await JSZip.loadAsync(donnees);
+
+    urls.forEach(url => URL.revokeObjectURL(url));
+
+    urls = [];
+
+    personnes = [];
+
+    archives = [];
+
+    $("indexOriginal").replaceChildren();
+
+    const imagesUniques = new Map();
+
+    const erreurs = [];
+
+    for (const [chemin, fichier] of
+        Object.entries(zip.files)) {
+
+        if (fichier.dir) continue;
+
+        const nomFichier = chemin.split("/").pop();
+
+        const dossier = chemin
+            .split("/")
+            .slice(0, -1)
+            .join("/");
+
+        try {
+
+            if (/\.docx$/i.test(chemin)) {
+
+                const paragraphes = await lireDOCX(fichier);
+
+                const url = urlFichier(new Blob(
+                    [await fichier.async("uint8array")],
+                    {
+                        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    }
+                ));
+
+                if (/^index\.docx$/i.test(nomFichier)) {
+
+                    paragraphes.forEach(p => {
+
+                        $("indexOriginal").append(
+                            creer("p", p)
+                        );
+
+                    });
+
+                    $("indexOriginal").append(
+                        telecharger(
+                            url,
+                            nomFichier,
+                            "Télécharger l'index original"
+                        )
+                    );
+
+                } else {
+
+                    const photographie = valeurRubrique(
+                        paragraphes, "Photographies"
+                    );
+
+                    personnes.push({
+
+                        nom: paragraphes[0]
+                            || dossier.split("/").pop(),
+
+                        dossier: dossier,
+
+                        texte: paragraphes,
+
+                        role: valeurRubrique(
+                            paragraphes,
+                            "Rôle et informations"
+                        ),
+
+                        source: valeurRubrique(
+                            paragraphes,
+                            "Source"
+                        ),
+
+                        photo: photographie,
+
+                        mentionPhoto: Boolean(photographie)
+                            && !/^aucune/i.test(photographie),
+
+                        url: url
+
+                    });
+                }
+            }
+
+            if (/\.(jpg|jpeg|png|webp)$/i.test(chemin)) {
+
+                const base64 = await fichier.async("base64");
+
+                if (imagesUniques.has(base64)) {
+
+                    imagesUniques.get(base64)
+                        .dossiers.push(dossier);
+
+                } else {
+
+                    const extension = nomFichier
+                        .split(".").pop().toLowerCase();
+
+                    const type = extension === "jpg"
+                        ? "image/jpeg"
+                        : "image/" + extension;
+
+                    const url = urlFichier(new Blob(
+                        [await fichier.async("uint8array")],
+                        { type: type }
+                    ));
+
+                    const archive = {
+
+                        nom: nomFichier,
+
+                        url: url,
+
+                        dossiers: [dossier]
+
+                    };
+
+                    archives.push(archive);
+
+                    imagesUniques.set(base64, archive);
+                }
+            }
+
+        } catch (erreur) {
+
+            erreurs.push(chemin);
+
+            console.error(chemin, erreur);
+        }
+
+    }
+
+    personnes.sort((a, b) =>
+        a.nom.localeCompare(b.nom, "fr")
+    );
+
+    $("totalPersonnes").textContent = personnes.length;
+
+    $("totalArchives").textContent = archives.length;
+
+    $("totalPhotos").textContent = personnes.filter(
+        p => p.mentionPhoto
+    ).length;
+
+    $("statut").textContent =
+        "Fonds documentaire chargé.";
+
+    if (erreurs.length) {
+
+        $("statut").textContent +=
+            " Documents non lus : " + erreurs.join(", ");
+    }
+
+    afficherPersonnes();
+
+    afficherArchives();
+
+    afficherChronologie();
+}
+
+function archivesPersonne(personne) {
+
+    return archives.filter(
+        a => a.dossiers.includes(personne.dossier)
+    );
+}
+
+function afficherPersonnes() {
+
+    const recherche = normaliser(
+        $("recherche").value
+    ).trim().split(/\s+/).filter(Boolean);
+
+    const filtre = $("filtre").value;
+
+    const liste = $("listePersonnes");
+
+    liste.replaceChildren();
+
+    const resultats = personnes.filter(p => {
+
+        const texte = normaliser(
+            p.nom + " " + p.texte.join(" ")
+        );
+
+        return recherche.every(mot => texte.includes(mot))
+            && (filtre !== "photos" || p.mentionPhoto)
+            && (filtre !== "archives"
+                || archivesPersonne(p).length > 0);
+
+    });
+
+    $("resultats").textContent =
+        resultats.length + " fiche(s) sur " + personnes.length;
+
+    resultats.forEach(p => {
+
+        const carte = creer("article", "", "card");
+
+        const initiales = p.nom.split(/\s+/)
+            .slice(0, 2).map(n => n[0]).join("");
+
+        carte.append(
+            creer("div", initiales, "initiales"),
+            creer("h3", p.nom),
+            creer("p", p.role || "Consulter la fiche.")
+        );
+
+        if (archivesPersonne(p).length) {
+
+            carte.append(
+                creer("small", "Page source disponible")
+            );
+
+        }
+
+        const bouton = creer("button", "Consulter la fiche");
+
+        bouton.onclick = () => afficherFiche(p);
+
+        carte.append(creer("br"), bouton);
+
+        liste.append(carte);
+
+    });
+
+    if (!resultats.length) {
+
+        liste.append(
+            creer("p", "Aucun résultat.")
+        );
+
+    }
+}
+
+function afficherFiche(personne) {
+
+    const contenu = $("contenuModal");
+
+    contenu.replaceChildren(
+        creer("h2", personne.nom)
+    );
+
+    const rubriques = [
+
+        "Rôle et informations",
+
+        "Source",
+
+        "Photographies",
+
+        "Sources complémentaires"
+
+    ];
+
+    personne.texte.slice(1).forEach(p => {
+
+        contenu.append(
+            creer(rubriques.includes(p) ? "h3" : "p", p)
+        );
+
+    });
+
+    const documents = archivesPersonne(personne);
+
+    if (documents.length) {
+
+        contenu.append(
+            creer("h3", "Pages sources numérisées")
+        );
+
+        documents.forEach(archive => {
+
+            const img = creer("img");
+
+            img.src = archive.url;
+
+            img.alt = "Page source documentaire";
+
+            contenu.append(img);
+
+        });
+    }
+
+    contenu.append(
+        telecharger(
+            personne.url,
+            personne.nom + ".docx",
+            "Télécharger la fiche originale"
+        )
+    );
+
+    ouvrirModal();
+}
+
+function afficherArchives() {
+
+    const liste = $("listeArchives");
+
+    liste.replaceChildren();
+
+    archives.forEach((archive, i) => {
+
+        const carte = creer(
+            "article", "", "card archive"
+        );
+
+        const img = creer("img");
+
+        img.src = archive.url;
+
+        img.alt = "Archive historique numérisée";
+
+        img.onclick = () => agrandirArchive(archive);
+
+        carte.append(
+            img,
+            creer("h3", "Page d'archive " + (i + 1))
+        );
+
+        const associes = personnes.filter(
+            p => archive.dossiers.includes(p.dossier)
+        );
+
+        carte.append(
+            creer("p", "Fiches associées :")
+        );
+
+        associes.forEach(p => {
+
+            const bouton = creer("button", p.nom);
+
+            bouton.onclick = () => afficherFiche(p);
+
+            carte.append(bouton);
+
+        });
+
+        const zoom = creer("button", "Agrandir");
+
+        zoom.onclick = () => agrandirArchive(archive);
+
+        carte.append(
+            creer("br"),
+            zoom,
+            telecharger(
+                archive.url,
+                archive.nom,
+                "Télécharger"
+            )
+        );
+
+        liste.append(carte);
+
+    });
+}
+
+function agrandirArchive(archive) {
+
+    const img = creer("img");
+
+    img.src = archive.url;
+
+    img.alt = "Document historique agrandi";
+
+    $("contenuModal").replaceChildren(
+        creer("h2", "Archive historique"),
+        img,
+        telecharger(
+            archive.url,
+            archive.nom,
+            "Télécharger l'image"
+        )
+    );
+
+    ouvrirModal();
+}
+
+function afficherChronologie() {
+
+    const evenements = [
+
+        ["1927", "Naissance de Jeanine Lejard",
+            "Jeanine Lejard"],
+
+        ["1944", "Le Train fantôme et la déportation",
+            "Ange Alvarez"],
+
+        ["1945", "Mort de Jeanine Lejard à Ravensbrück",
+            "Jeanine Lejard"],
+
+        ["1985", "Document électoral de Jean Garcin",
+            "Jean Garcin"],
+
+        ["1990", "Témoignage de Juliette Combe",
+            "Juliette Combe"],
+
+        ["1991", "Témoignage d'Antoine Redondo",
+            "Antoine Redondo"],
+
+        ["2011", "Commémoration à Sorgues",
+            "Ange Alvarez"],
+
+        ["2022", "Travail de mémoire de l'Amicale",
+            "Jean-Daniel Simonet"]
+
+    ];
+
+    const liste = $("listeChronologie");
+
+    liste.replaceChildren();
+
+    evenements.forEach(([date, titre, nom]) => {
+
+        const event = creer("div", "", "event");
+
+        event.append(
+            creer("strong", date),
+            creer("h3", titre)
+        );
+
+        const personne = personnes.find(
+            p => p.nom === nom
+        );
+
+        if (personne) {
+
+            const bouton = creer(
+                "button", "Voir la fiche associée"
+            );
+
+            bouton.onclick = () => afficherFiche(personne);
+
+            event.append(bouton);
+
+        }
+
+        liste.append(event);
+
+    });
+}
+
+function afficherCarte() {
+
+    const [lat, lon] = $("selectionLieu")
+        .value.split(",").map(Number);
+
+    const bbox = [
+        lon - 0.055,
+        lat - 0.027,
+        lon + 0.055,
+        lat + 0.027
+    ].join(",");
+
+    $("map").src =
+        "https://www.openstreetmap.org/export/embed.html" +
+        "?bbox=" + encodeURIComponent(bbox) +
+        "&layer=mapnik&marker=" + lat + "," + lon;
+}
+
+$("recherche").addEventListener(
+    "input", afficherPersonnes
+);
+
+$("filtre").addEventListener(
+    "change", afficherPersonnes
+);
+
+$("selectionLieu").addEventListener(
+    "change", afficherCarte
+);
+
+$("fermerModal").onclick = () => $("modal").close();
+
+$("importZIP").addEventListener("change", async e => {
+
+    const fichier = e.target.files[0];
+
+    if (!fichier) return;
+
+    try {
+
+        await chargerDonnees(
+            await fichier.arrayBuffer()
+        );
+
+    } catch (erreur) {
+
+        $("statut").textContent = erreur.message;
+
+    }
+});
+
+async function initialiser() {
+
+    afficherCarte();
+
+    try {
+
+        const reponse = await fetch(
+            encodeURIComponent(NOM_ZIP)
+        );
+
+        if (!reponse.ok) {
+
+            throw new Error("Fichier ZIP introuvable");
+
+        }
+
+        await chargerDonnees(
+            await reponse.arrayBuffer()
+        );
+
+    } catch (erreur) {
+
+        $("statut").textContent =
+            "Impossible de charger le ZIP automatiquement. " +
+            "Vérifiez sa présence sur GitHub ou importez-le manuellement.";
+
+        console.error(erreur);
+    }
+}
+
+initialiser();
+
+</script>
 
 </body>
 </html>
